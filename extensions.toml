@@ -22,7 +22,7 @@ license = "MIT"
 
 [blade]
 repository = "https://github.com/bajrangCoder/zed-laravel-blade"
-commit = "3bd7105d2d54367c1f6e653deffc47938bbb5e80"
+commit = "3353383b76f4b53999fc899727d94980822773c0"
 license = "MIT"
 
 [clojure]
@@ -32,7 +32,7 @@ license = "Apache-2.0"
 
 [csharp]
 repository = "https://github.com/zed-extensions/csharp"
-commit = "88597e19d1323c7c4c3385093d9cdcb4ee78513e"
+commit = "268591cef0faf367018b5a410333b72a43ccd665"
 license = "Apache-2.0"
 
 [csv]
@@ -52,7 +52,7 @@ license = "Apache-2.0"
 
 [elixir]
 repository = "https://github.com/zed-extensions/elixir"
-commit = "2702e4c3049d86a38fbe300b7872bb54859be03a"
+commit = "f02229c005cfee90f54be99ec1943d455049668e"
 license = "Apache-2.0"
 
 [emmet]
@@ -107,7 +107,7 @@ license = "MIT"
 
 [java]
 repository = "https://github.com/zed-extensions/java"
-commit = "7cc50c1101925c3075719d29df46812aa753fbc8"
+commit = "2facaa7c4038d0b2dc8204e4b44b7a7c81405564"
 license = "Apache-2.0"
 
 [json5]
@@ -117,7 +117,7 @@ license = "MIT"
 
 [julia]
 repository = "https://github.com/JuliaEditorSupport/zed-julia"
-commit = "cb3a9013a1d7e4123ac3e0a92237f0aba65acba7"
+commit = "88f8516d5572a018b71d0e19553005f2121f604e"
 license = "MIT"
 
 [just]
@@ -127,7 +127,7 @@ license = "MIT"
 
 [kotlin]
 repository = "https://github.com/zed-extensions/kotlin"
-commit = "e94974ea06f6494f003efc3161691a59ea1b3300"
+commit = "768549d54558aab1f3998f2c2254818c92a5a07f"
 license = "MIT"
 
 [log]
@@ -162,7 +162,7 @@ license = "MIT"
 
 [nu]
 repository = "https://github.com/zed-extensions/nu"
-commit = "6b83a0f8985efcab61e2914eb5cabbdb1dc3f5bf"
+commit = "741ae6792113fc9230b8947446daf2023995426e"
 license = "Apache-2.0"
 
 [ocaml]
@@ -213,7 +213,7 @@ license = "MIT"
 
 [ruby]
 repository = "https://github.com/zed-extensions/ruby"
-commit = "b15c1a4339dbf297d18f4ac1605cddf922b3105c"
+commit = "13ebcebfad082ec3942ea23952d6a97437ee11a9"
 license = "Apache-2.0"
 
 [scala]
