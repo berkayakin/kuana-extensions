@@ -6,7 +6,8 @@
 #
 # Grammars are compiled and every extension is checked by Kuana itself
 # (`kuana extension check`, from Kuana's latest release), so a package that
-# Kuana can't load isn't published.
+# Kuana can't load isn't published. The others still are; then the run fails,
+# so that it's noticed.
 
 name: Build extensions
 
@@ -102,3 +103,11 @@ jobs:
               if asset["name"] not in keep:
                   print(asset["name"])
           EOF
+
+      # Last, so one broken extension doesn't hold back the rest.
+      - name: Fail if an extension failed
+        run: |
+          if [ -s dist/failed.txt ]; then
+            echo "::error::Not published: $(paste -sd ' ' dist/failed.txt). Their previous versions, if any, stay in the index; see the run's summary."
+            exit 1
+          fi

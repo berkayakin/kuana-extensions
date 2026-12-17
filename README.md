@@ -21,7 +21,8 @@ runs that code sandboxed.
     compiles every query against its grammar. An extension with errors isn't published.
   - It packages what Kuana reads, with the licenses.
 - [GitHub Actions](.github/workflows/build.yml) runs it when `extensions.toml` changes. Only
-  extensions whose commit changed are rebuilt.
+  extensions whose commit changed are rebuilt. If one fails, the rest are still published, its
+  previous version stays, and the run fails.
 - Everything is published on the [`packages`](../../releases/tag/packages) release: one `.tar.gz` per
   extension, and `index.json`, which lists them with their SHA-256 checksums.
 - `index.json` is signed with this registry's minisign key. Kuana installs a package only when the

@@ -21,7 +21,9 @@ For each extension:
 
 An extension at the commit the previous index lists keeps its entry (its
 package is published already), unless `--all`. One that fails keeps its
-previous entry, if any. The outcome is in report.md.
+previous entry, if any. The outcome is in report.md, and the ids of those that
+failed are in failed.txt (empty when none did): the workflow publishes the rest,
+then fails.
 
 Needs git, cargo with the wasm32-wasip2 target, wasi-sdk and a Kuana binary.
 Nothing but the standard library.
@@ -177,6 +179,14 @@ def sha256(path):
     return digest.hexdigest()
 
 
+def annotate(title, message):
+    """An error on the GitHub Actions run's page (nothing elsewhere)."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    message = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    print(f"::error title={title}::{message}", flush=True)
+
+
 def build_one(id, spec, args, work):
     """Builds one extension into args.out/packages/. Returns its index entry and
     notes (Kuana's findings, code left out)."""
@@ -284,7 +294,7 @@ def main():
     (args.out / "packages").mkdir(parents=True, exist_ok=True)
     args.work.mkdir(parents=True, exist_ok=True)
 
-    entries, report = [], []
+    entries, report, failed = [], [], []
     for id in sorted(listed):
         spec = listed[id]
         old = previous.get(id)
@@ -305,6 +315,8 @@ def main():
             kept = f" (kept {old['version']})" if old else ""
             report.append(f"- {id}: **failed**{kept}\n\n  ```\n  " + str(err).replace("\n", "\n  ") + "\n  ```")
             print(f"{id} failed: {err}", file=sys.stderr)
+            annotate(f"{id} failed{kept}", str(err))
+            failed.append(id)
 
     index = {
         "format": 1,
@@ -313,8 +325,8 @@ def main():
     }
     (args.out / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n")
     (args.out / "report.md").write_text("# Build report\n\n" + "\n".join(report) + "\n")
-    failed = sum("**failed**" in line for line in report)
-    print(f"{len(entries)} extensions in the index, {failed} failed (see report.md)")
+    (args.out / "failed.txt").write_text("".join(f"{id}\n" for id in failed))
+    print(f"{len(entries)} extensions in the index, {len(failed)} failed (see report.md)")
 
 
 if __name__ == "__main__":
